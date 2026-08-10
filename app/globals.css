@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #090b10;
+  --color-ink-soft: #0d1017;
+  --color-surface: #11151d;
+  --color-surface-2: #171c26;
+  --color-border: #232a37;
+  --color-border-soft: #1a202b;
+  --color-ink-100: #e8ecf3;
+  --color-ink-300: #aab3c5;
+  --color-ink-500: #6f7a8f;
+  --color-signal: #00d9c0;
+  --color-signal-dim: #0a3d38;
+  --color-amber: #ffb020;
+  --color-amber-dim: #4a3210;
+  --color-danger: #ff5c5c;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-border: var(--color-border);
+  --color-border-soft: var(--color-border-soft);
+  --color-ink-100: var(--color-ink-100);
+  --color-ink-300: var(--color-ink-300);
+  --color-ink-500: var(--color-ink-500);
+  --color-signal: var(--color-signal);
+  --color-signal-dim: var(--color-signal-dim);
+  --color-amber: var(--color-amber);
+  --color-amber-dim: var(--color-amber-dim);
+  --color-danger: var(--color-danger);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(0, 217, 192, 0.08), transparent),
+    radial-gradient(ellipse 50% 35% at 100% 20%, rgba(255, 176, 32, 0.05), transparent);
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+/* thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.scanline-grid {
+  background-image:
+    linear-gradient(rgba(0, 217, 192, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 192, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.noise-mask {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
