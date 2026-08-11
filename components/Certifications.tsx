@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Eyebrow } from "./Eyebrow";
 import { certifications } from "@/lib/data";
 
 function CertCard({ cert }: { cert: (typeof certifications)[number] }) {
   return (
-    <div className="shrink-0 w-[280px] md:w-[320px] rounded-xl border border-border bg-surface/60 hover:border-signal/40 transition-colors overflow-hidden group">
+    <div className="shrink-0 w-[280px] md:w-[320px] mr-5 rounded-xl border border-border bg-surface/60 hover:border-signal/40 transition-colors overflow-hidden group">
       <div className="relative h-[190px] md:h-[210px] w-full bg-white">
         <Image
           src={cert.image}
@@ -33,35 +32,8 @@ function CertCard({ cert }: { cert: (typeof certifications)[number] }) {
   );
 }
 
-function MarqueeRow({
-  items,
-  direction = "left",
-  duration = 42,
-}: {
-  items: typeof certifications;
-  direction?: "left" | "right";
-  duration?: number;
-}) {
-  const doubled = [...items, ...items];
-  return (
-    <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-      <motion.div
-        className="flex gap-5 w-max"
-        animate={{ x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"] }}
-        transition={{ duration, ease: "linear", repeat: Infinity }}
-      >
-        {doubled.map((cert, i) => (
-          <CertCard key={`${cert.name}-${i}`} cert={cert} />
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
 export function Certifications() {
-  const mid = Math.ceil(certifications.length / 2);
-  const row1 = certifications.slice(0, mid);
-  const row2 = certifications.slice(mid);
+  const doubled = [...certifications, ...certifications];
 
   return (
     <section id="certs" className="relative py-24 md:py-32 border-t border-border-soft">
@@ -72,9 +44,12 @@ export function Certifications() {
         </h2>
       </div>
 
-      <div className="space-y-5">
-        <MarqueeRow items={row1} direction="left" duration={38} />
-        <MarqueeRow items={row2} direction="right" duration={44} />
+      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div className="marquee-track" style={{ animationDuration: "60s" }}>
+          {doubled.map((cert, i) => (
+            <CertCard key={`${cert.name}-${i}`} cert={cert} />
+          ))}
+        </div>
       </div>
     </section>
   );
