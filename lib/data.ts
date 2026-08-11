@@ -148,17 +148,77 @@ export type Certification = {
   authority: string;
   date: string;
   score?: string;
+  image: string;
 };
 
 export const certifications: Certification[] = [
-  { name: "FortiGate Administration 7.4", authority: "NTI", date: "Jul 2025", score: "90.5%" },
-  { name: "CCNA – Enterprise Networking, Security & Automation", authority: "NTI", date: "Oct 2025" },
-  { name: "DEPI – Fortinet Cybersecurity Engineer", authority: "DEPI", date: "Jun – Dec 2025" },
-  { name: "Red Hat System Administrator", authority: "Red Hat", date: "May 2026" },
-  { name: "Ethical Hacking", authority: "Mahara-Tech", date: "Apr 2026" },
-  { name: "CCNA: Introduction to Networks", authority: "Cisco Networking Academy", date: "May 2025" },
-  { name: "CCNA – Switching, Routing & Wireless Essentials", authority: "EELU / DEPI", date: "Oct 2025" },
-  { name: "Introduction to Cybersecurity", authority: "Cisco Networking Academy", date: "Feb 2025" },
+  {
+    name: "FortiGate Administration 7.4",
+    authority: "NTI · ITIDA",
+    date: "Jul 2025",
+    score: "90.5%",
+    image: "/images/certs/fortinet-nti.jpg",
+  },
+  {
+    name: "DEPI – Fortinet Cybersecurity Engineer",
+    authority: "Digital Egypt Pioneers",
+    date: "Jun – Dec 2025",
+    image: "/images/certs/depi-fortinet.jpg",
+  },
+  {
+    name: "CCNA: Switching, Routing & Wireless Essentials",
+    authority: "Cisco Networking Academy",
+    date: "Oct 2025",
+    image: "/images/certs/ccna-switching.jpg",
+  },
+  {
+    name: "CCNA: Introduction to Networks",
+    authority: "Cisco Networking Academy (DEPI)",
+    date: "Aug 2025",
+    image: "/images/certs/depi-ccna-intro.jpg",
+  },
+  {
+    name: "CCNA: Introduction to Networks",
+    authority: "Cisco Networking Academy",
+    date: "May 2025",
+    image: "/images/certs/ccna-intro.jpg",
+  },
+  {
+    name: "Introduction to Cybersecurity",
+    authority: "Cisco Networking Academy",
+    date: "Feb 2025",
+    image: "/images/certs/intro-cybersecurity.jpg",
+  },
+  {
+    name: "Red Hat System Administration I",
+    authority: "Mahara-Tech",
+    date: "May 2026",
+    image: "/images/certs/redhat.jpg",
+  },
+  {
+    name: "Ethical Hacking",
+    authority: "Mahara-Tech",
+    date: "Apr 2026",
+    image: "/images/certs/ethical-hacking.jpg",
+  },
+  {
+    name: "Python Programming Basics",
+    authority: "Mahara-Tech",
+    date: "Apr 2026",
+    image: "/images/certs/python-basics.jpg",
+  },
+  {
+    name: "Introduction to Network Security",
+    authority: "Mahara-Tech",
+    date: "Sep 2025",
+    image: "/images/certs/network-security.jpg",
+  },
+  {
+    name: "Computer Network Fundamentals",
+    authority: "Mahara-Tech",
+    date: "Sep 2024",
+    image: "/images/certs/network-fundamentals.jpg",
+  },
 ];
 
 export const socials = {
