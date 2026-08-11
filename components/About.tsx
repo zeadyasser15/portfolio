@@ -20,7 +20,9 @@ function AccessBadge() {
           <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-signal">
             Access Badge
           </span>
-          <span className="font-mono text-[10px] text-ink-500">{profile.clearanceId}</span>
+          {profile.clearanceId && (
+            <span className="font-mono text-[10px] text-ink-500">{profile.clearanceId}</span>
+          )}
         </div>
 
         <div className="p-5">
@@ -30,7 +32,7 @@ function AccessBadge() {
               alt={profile.fullName}
               fill
               sizes="340px"
-              className="object-cover grayscale-[15%] contrast-[1.05]"
+              className="object-cover object-[center_8%] grayscale-[15%] contrast-[1.05]"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />

@@ -11,7 +11,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/zeadyasser15",
   github: "https://github.com/zeadyasser15",
   photo: "/images/zeyad-optimized.jpg",
-  clearanceId: "AKZ-RT-0417",
+  clearanceId: "",
   summary:
     "Cybersecurity student specializing in Red Teaming and offensive security. I run penetration tests, vulnerability assessments, and adversary-emulation labs on Kali Linux, then back the findings with a solid Cisco networking foundation and Python automation. FortiGate NSE4 certified. Currently building AKZ — management systems for clinics, hotels, cafés, and restaurants.",
   taglineAr: "ثغرة واحدة كفيلة بانهيار كامل — الهاكرز مش بيبعتوا إنذار.",
@@ -78,7 +78,7 @@ export const skillGroups: SkillGroup[] = [
     id: "dev",
     title: "Programming & Scripting",
     note: "build & automate",
-    items: ["Python", "Java", "JavaScript / Next.js", "Bash", "Flutter"],
+    items: ["Python", "Java", "JavaScript", "Bash"],
   },
   {
     id: "os",
